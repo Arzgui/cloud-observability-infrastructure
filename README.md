@@ -1,6 +1,6 @@
 # CloudObsInfra
 
-Projet portfolio — infrastructure observée et sécurisée en Cloud.
+Projet de démonstration d’une chaîne de déploiement et de collecte de logs avec FastAPI, Docker Compose et OpenSearch.
 
 ## Objectif
 
@@ -80,13 +80,13 @@ Résultat : 1 vulnérabilité CRITICAL (`perl-base`, CVE-2026-13221) et 1 HIGH
 (`openssl-provider-legacy`, CVE-2026-14456), toutes deux héritées de
 l'image de base système (Debian slim), pas du code applicatif. Piste de
 remédiation : migrer vers une image de base plus minimaliste (ex.
-`python:3.12-alpine`) pour réduire la surface de paquets système.
+`python:3.12-alpine`) à évaluer. Les résultats varient selon la version de l’image et la base de données de Trivy.
 
 ## Reproduire le projet
 
 ```bash
-git clone https://github.com/Arzgui/CloudObsInfra.git
-cd CloudObsInfra
+git clone https://github.com/Arzgui/cloud-observability-infrastructure.git
+cd cloud-observability-infrastructure
 docker compose up -d opensearch fluent-bit
 sleep 15
 docker compose up -d app
